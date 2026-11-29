@@ -1,1 +1,186 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custom Cables | AXILENT PRO</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap nav"><a class="logo" href="index.html">AXILENT <span>PRO</span></a><nav><a href="index.html">HOME</a><a href="products.html">PRODUCTS</a><a href="custom.html">CUSTOM</a><a href="bulk.html">BULK & WHOLESALE</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav></div></header><section class="pagehero"><div class="wrap"><div class="kicker">MADE TO YOUR REQUIREMENTS</div><h1>Custom Cable <span class="accent">Solutions</span></h1><p class="lead">Tell us the connector combination, cable length and quantity you need.</p></div></section><section class="section"><div class="wrap grid"><div class="feature"><h3>CONNECTOR COMBINATIONS</h3><p class="muted">Mix and match AUX, RCA, P-38, Stereo, Type-C, XLR and other compatible connections.</p></div><div class="feature"><h3>YOUR LENGTH</h3><p class="muted">Request cable lengths according to your application.</p></div><div class="feature"><h3>SNAKE / FANOUT</h3><p class="muted">Multi-channel cable assembly enquiries are welcome.</p></div></div><div class="wrap" style="margin-top:30px"><div class="formbox"><h2>Custom Cable Request</h2><p class="muted">Fill in details and send them directly through WhatsApp.</p><form onsubmit="sendCustom(event)"><label>From connector</label><input id="from" placeholder="e.g. Type-C / XLR / RCA" required><label>To connector</label><input id="to" placeholder="e.g. 2 XLR Female" required><label>Length</label><input id="length" placeholder="e.g. 1.5 metre"><label>Quantity</label><input id="qty" placeholder="Quantity"><label>Other details</label><textarea id="details" rows="4" placeholder="Wire, colour, use, etc."></textarea><button class="btn" type="submit">SEND REQUEST ON WHATSAPP</button></form></div></div></div></section><footer><div class="wrap"><p>AXILENT PRO | Custom manufacturing enquiries</p></div></footer><a class="wa" href="https://wa.me/917834867515">WHATSAPP</a><script>function sendCustom(e){e.preventDefault();let m='Custom cable enquiry%0AFrom: '+encodeURIComponent(document.getElementById('from').value)+'%0ATo: '+encodeURIComponent(document.getElementById('to').value)+'%0ALength: '+encodeURIComponent(document.getElementById('length').value)+'%0AQuantity: '+encodeURIComponent(document.getElementById('qty').value)+'%0ADetails: '+encodeURIComponent(document.getElementById('details').value);window.open('https://wa.me/917834867515?text='+m,'_blank')}</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Cable Manufacturing | AXILENT PRO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="logo">AXILENT <span>PRO</span></a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="products.html">PRODUCTS</a>
+<a href="custom.html">CUSTOM CABLE</a>
+<a href="bulk.html">BULK & WHOLESALE</a>
+<a href="about.html">ABOUT</a>
+<a href="contact.html" class="nav-btn">CONTACT</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<div class="tagline">CUSTOM CABLE MANUFACTURING</div>
+<h1>YOUR CABLE.<br><span>YOUR REQUIREMENT.</span></h1>
+<p>
+Tell us your connector combination, cable length and quantity.
+We manufacture customized audio cable solutions according to your requirements.
+</p>
+<a href="#custom-form" class="btn">REQUEST CUSTOM CABLE</a>
+</div>
+</section>
+
+<section>
+
+<div class="section-title">
+<div class="tagline">CUSTOMIZATION OPTIONS</div>
+<h2>What Can We <span class="red-text">Customize?</span></h2>
+<p>Choose the cable and connector combination you need.</p>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<h3>CONNECTOR COMBINATIONS</h3>
+<p>AUX, Stereo, RCA, P-38, XLR and Type-C combinations.</p>
+</div>
+
+<div class="feature">
+<h3>CABLE LENGTH</h3>
+<p>Request your required cable length in feet or meters.</p>
+</div>
+
+<div class="feature">
+<h3>CABLE CONFIGURATION</h3>
+<p>Single, dual, multi-channel and Snake cable configurations.</p>
+</div>
+
+<div class="feature">
+<h3>QUANTITY</h3>
+<p>Custom manufacturing for sample and bulk requirements.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="dark-section" id="custom-form">
+
+<div class="section-title">
+<div class="tagline">SEND YOUR REQUIREMENTS</div>
+<h2>Custom Cable <span class="red-text">Enquiry Form</span></h2>
+<p>Fill in your details. Your enquiry will open in WhatsApp.</p>
+</div>
+
+<form id="customForm">
+
+<label>Your Name</label>
+<input type="text" id="customerName" placeholder="Enter your name" required>
+
+<label>Mobile Number</label>
+<input type="tel" id="customerPhone" placeholder="Enter mobile number" required>
+
+<label>Cable Type</label>
+<select id="cableType" required>
+<option value="">Select Cable Type</option>
+<option>AUX Cable</option>
+<option>Stereo Cable</option>
+<option>RCA Cable</option>
+<option>P-38 Cable</option>
+<option>XLR Cable</option>
+<option>Type-C Audio Cable</option>
+<option>Snake Cable</option>
+<option>Other Custom Cable</option>
+</select>
+
+<label>Connector Combination</label>
+<input type="text" id="connectors" placeholder="Example: Type-C to 2 XLR Female">
+
+<label>Required Length</label>
+<input type="text" id="cableLength" placeholder="Example: 1.5 Meter">
+
+<label>Required Quantity</label>
+<input type="number" id="quantity" min="1" placeholder="Enter quantity" required>
+
+<label>Additional Requirements</label>
+<textarea id="requirements" placeholder="Describe your cable requirements, wire type, connector details etc."></textarea>
+
+<button type="submit" class="btn">SEND ENQUIRY ON WHATSAPP</button>
+
+</form>
+
+</section>
+
+<section class="cta">
+<h2>Need a Special Cable Combination?</h2>
+<p>Contact AXILENT PRO for customized audio cable manufacturing.</p>
+<a href="https://wa.me/917834867515" class="btn">CONTACT US</a>
+</section>
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+<h3>AXILENT <span class="red-text">PRO</span></h3>
+<p>Audio & Video Cable Manufacturer</p>
+<p>Wholesale • Retail • Custom Cables</p>
+</div>
+
+<div>
+<h3>QUICK LINKS</h3>
+<p><a href="index.html">Home</a></p>
+<p><a href="products.html">Products</a></p>
+<p><a href="custom.html">Custom Cable</a></p>
+<p><a href="bulk.html">Bulk & Wholesale</a></p>
+<p><a href="about.html">About</a></p>
+<p><a href="contact.html">Contact</a></p>
+</div>
+
+<div>
+<h3>CONTACT</h3>
+<p>WhatsApp: 7834867515</p>
+<a href="https://wa.me/917834867515" class="btn">WHATSAPP US</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 AXILENT PRO | All Rights Reserved
+</div>
+
+</footer>
+
+<a href="https://wa.me/917834867515" class="whatsapp">WHATSAPP</a>
+
+<script>
+document.getElementById("customForm").addEventListener("submit", function(e) {
+e.preventDefault();
+
+const name = document.getElementById("customerName").value;
+const phone = document.getElementById("customerPhone").value;
+const type = document.getElementById("cableType").value;
+const connectors = document.getElementById("connectors").value;
+const length = document.getElementById("cableLength").value;
+const quantity = document.getElementById("quantity").value;
+const requirements = document.getElementById("requirements").value;
+
+const message =
+"Hello AXILENT PRO,\n\nCUSTOM CABLE ENQUIRY\n\n" +
+"Name: " + name + "\n" +
+"Mobile: " + phone + "\n" +
+"Cable Type: " + type + "\n" +
+"Connector Combination: " + connectors + "\n" +
+"Length: " + length + "\n" +
+"Quantity: " + quantity + "\n" +
+"Requirements: " + requirements;
+
+window.open("https://wa.me/917834867515?text=" + encodeURIComponent(message), "_blank");
+});
+</script>
+
+</body>
+</html>
