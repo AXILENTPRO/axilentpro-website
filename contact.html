@@ -1,1 +1,111 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact AXILENT PRO</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap nav"><a class="logo" href="index.html">AXILENT <span>PRO</span></a><nav><a href="index.html">HOME</a><a href="products.html">PRODUCTS</a><a href="custom.html">CUSTOM</a><a href="bulk.html">BULK & WHOLESALE</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav></div></header><section class="pagehero"><div class="wrap"><div class="kicker">GET IN TOUCH</div><h1>Contact <span class="accent">AXILENT PRO</span></h1><p class="lead">Product, custom cable and wholesale enquiries.</p></div></section><section class="section"><div class="wrap grid"><div class="feature"><h3>WHATSAPP</h3><p class="muted">7834867515</p><a class="btn" href="https://wa.me/917834867515">CHAT NOW</a></div><div class="feature"><h3>PRODUCT ENQUIRY</h3><p class="muted">Send the product name, connector combination and quantity.</p><a class="btn" href="products.html">VIEW PRODUCTS</a></div><div class="feature"><h3>BULK ORDER</h3><p class="muted">For wholesale, dealer and bulk requirements.</p><a class="btn" href="bulk.html">BULK ENQUIRY</a></div></div></section><footer><div class="wrap"><p>© 2026 AXILENT PRO</p></div></footer><a class="wa" href="https://wa.me/917834867515">WHATSAPP</a></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact AXILENT PRO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+<div class="container">
+<h1>AXILENT PRO</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="custom.html">Custom Cable</a>
+<a href="bulk.html">Bulk & Wholesale</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<h1>Contact Us</h1>
+<p>Contact AXILENT PRO for Audio & Video Cable Enquiries</p>
+</div>
+</section>
+
+<section class="container section">
+<h2>Get in Touch</h2>
+<p>For product enquiries, bulk orders, custom cables and business enquiries, contact us.</p>
+
+<div class="products-grid">
+
+<div class="product-card">
+<h3>WhatsApp</h3>
+<p>Direct enquiry and product information.</p>
+<a class="btn" href="https://wa.me/917834867515">Chat on WhatsApp</a>
+</div>
+
+<div class="product-card">
+<h3>Manufacturer</h3>
+<p>AXILENT PRO</p>
+<p>Audio Video Cable Manufacturer</p>
+</div>
+
+<div class="product-card">
+<h3>Bulk Orders</h3>
+<p>Wholesale and bulk cable enquiries welcome.</p>
+<a class="btn" href="bulk.html">Bulk Enquiry</a>
+</div>
+
+<div class="product-card">
+<h3>Custom Cables</h3>
+<p>Custom cable lengths and connector combinations.</p>
+<a class="btn" href="custom.html">Custom Order</a>
+</div>
+
+</div>
+</section>
+
+<section class="container section">
+<h2>Send Your Enquiry</h2>
+
+<form id="contactForm">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="mobile" placeholder="Mobile Number" required>
+<input type="email" id="email" placeholder="Email (Optional)">
+<textarea id="message" placeholder="Write your enquiry..." required></textarea>
+<button class="btn" type="submit">Send Enquiry on WhatsApp</button>
+</form>
+
+</section>
+
+<footer class="footer">
+<p>© 2026 AXILENT PRO | Audio Video Cable Manufacturer</p>
+<p>
+<a href="index.html">Home</a> |
+<a href="products.html">Products</a> |
+<a href="custom.html">Custom</a> |
+<a href="bulk.html">Bulk</a> |
+<a href="about.html">About</a>
+</p>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let mobile = document.getElementById("mobile").value;
+let email = document.getElementById("email").value;
+let message = document.getElementById("message").value;
+
+let text = "CONTACT ENQUIRY - AXILENT PRO%0A%0A"
++ "Name: " + name + "%0A"
++ "Mobile: " + mobile + "%0A"
++ "Email: " + email + "%0A"
++ "Enquiry: " + message;
+
+window.open("https://wa.me/917834867515?text=" + text, "_blank");
+});
+</script>
+
+<script src="common.js"></script>
+</body>
+</html>
