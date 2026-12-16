@@ -77,7 +77,33 @@ document.getElementById('productSearch').addEventListener('input', function() {
     visible === 0 ? 'block' : 'none';
 });
 </script>
+<!-- PRODUCT SEARCH BAR -->
+<div style="max-width:650px;margin:25px auto;padding:15px;">
+<input type="search" id="productSearch"
+placeholder="Search AUX, XLR, RCA, Type-C, P-38..."
+style="width:100%;padding:16px;border:1px solid #444;border-radius:10px;background:#1b1b20;color:white;font-size:16px;">
 
+<p id="searchMessage" style="display:none;color:#ff1744;text-align:center;">
+No matching products found.
+</p>
+</div>
+
+<script>
+document.getElementById('productSearch').addEventListener('input', function() {
+const query = this.value.trim().toLowerCase();
+const cards = document.querySelectorAll('#products .product-card');
+let visible = 0;
+
+cards.forEach(function(card) {
+const match = card.innerText.toLowerCase().includes(query);
+card.style.display = match ? '' : 'none';
+if (match) visible++;
+});
+
+document.getElementById('searchMessage').style.display =
+query && visible === 0 ? 'block' : 'none';
+});
+</script>
 <div class="products-grid">
 
 <!-- PRODUCT 1 -->
