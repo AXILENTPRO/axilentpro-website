@@ -401,5 +401,29 @@ alt="3.5mm Stereo to 2 XLR Female Cable">
 
 <script src="common.js"></script>
 
+<script>
+function filterProducts(category) {
+    const cards = document.querySelectorAll('.product-card');
+
+    cards.forEach(function(card) {
+        const text = card.innerText.toUpperCase();
+
+        if (category === 'ALL') {
+            card.style.display = '';
+        } 
+        else if (category === 'AUX') {
+            card.style.display =
+                (text.includes('AUX') || text.includes('STEREO')) ? '' : 'none';
+        }
+        else if (category === 'STEREO') {
+            card.style.display = text.includes('STEREO') ? '' : 'none';
+        }
+        else {
+            card.style.display = text.includes(category) ? '' : 'none';
+        }
+    });
+}
+</script>
+
 </body>
 </html>
