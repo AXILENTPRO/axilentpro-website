@@ -489,3 +489,31 @@ footer a:hover{
     }
 
 }
+/* CATEGORY FILTER DESIGN */
+
+.category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.category-filter button {
+    background: #151518;
+    color: #ffffff;
+    border: 1px solid #444;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-filter button:hover,
+.category-filter button.active {
+    background: #e51f36;
+    border-color: #e51f36;
+    color: #ffffff;
+}
