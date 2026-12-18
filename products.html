@@ -430,9 +430,15 @@ function filterProducts(category) {
                    !title.includes('SNAKE') &&
                    !title.includes('SNACK');
         }
-        else {
-            show = title.includes(category);
-        }
+        else if (category === 'TYPE-C') {
+    show = title.includes('TYPE-C') ||
+           title.includes('TYPE C') ||
+           title.includes('USB-C') ||
+           title.includes('USB C');
+}
+else {
+    show = title.includes(category);
+}
 
         card.style.display = show ? '' : 'none';
     });
