@@ -427,6 +427,13 @@ function applyProductFilters() {
                 !text.includes('SNAKE') &&
                 !text.includes('SNACK');
         }
+else if (selectedCategory === 'RCA') {
+    categoryMatch =
+        text.includes('RCA') &&
+        !text.includes('SNAKE') &&
+        !text.includes('SNACK');
+}
+    
         else if (selectedCategory === 'SNAKE') {
             categoryMatch =
                 text.includes('SNAKE') ||
