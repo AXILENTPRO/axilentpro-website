@@ -403,33 +403,41 @@ alt="3.5mm Stereo to 2 XLR Female Cable">
 
 <script>
 
+
 function filterProducts(category) {
     const cards = document.querySelectorAll('.product-card');
 
     cards.forEach(function(card) {
-        const title = card.querySelector('h3')
-            .textContent.toUpperCase();
+        const heading = card.querySelector('h3');
+        const title = heading ? heading.textContent.toUpperCase() : '';
+
+        let show = false;
 
         if (category === 'ALL') {
-            card.style.display = '';
+            show = true;
+        }
+        else if (category === 'AUX') {
+            show = title.includes('AUX') || title.includes('STEREO');
+        }
+        else if (category === 'STEREO') {
+            show = title.includes('STEREO');
         }
         else if (category === 'SNAKE') {
-            card.style.display =
-                (title.includes('SNAKE') ||
-                 title.includes('SNACK')) ? '' : 'none';
+            show = title.includes('SNAKE') || title.includes('SNACK');
         }
         else if (category === 'XLR') {
-            card.style.display =
-                (title.includes('XLR') &&
-                 !title.includes('SNAKE') &&
-                 !title.includes('SNACK')) ? '' : 'none';
+            show = title.includes('XLR') &&
+                   !title.includes('SNAKE') &&
+                   !title.includes('SNACK');
         }
         else {
-            card.style.display =
-                title.includes(category) ? '' : 'none';
+            show = title.includes(category);
         }
+
+        card.style.display = show ? '' : 'none';
     });
 }
+
 
 </script>
 
