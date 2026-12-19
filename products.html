@@ -445,7 +445,7 @@ else if (selectedCategory === 'RCA') {
             );
         }
 
-        const searchMatch = !query || text.includes(query);
+        const searchMatch = !query || text.includes(query) || ((query.includes('AUX') || query.includes('35MM') || query.includes('335MM')) && text.includes('STEREO'));
         const show = categoryMatch && searchMatch;
 
         card.style.display = show ? '' : 'none';
