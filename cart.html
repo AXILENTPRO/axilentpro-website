@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart | AXILENT PRO</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#111;
+ color:white;
+}
+header{
+ background:#181818;
+ padding:22px 15px;
+ text-align:center;
+}
+header h1{margin:0;font-size:28px}
+header span{color:#ff1744}
+.container{
+ max-width:750px;
+ margin:25px auto;
+ padding:15px;
+}
+h2{margin-bottom:20px}
+.cart-item{
+ background:#202020;
+ border:1px solid #333;
+ border-radius:12px;
+ padding:15px;
+ margin-bottom:12px;
+}
+.cart-item h3{margin:0 0 10px}
+.cart-item p{color:#ccc}
+.controls{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+button{
+ border:0;
+ border-radius:7px;
+ padding:10px 15px;
+ cursor:pointer;
+ font-weight:bold;
+}
+.qty{background:#333;color:white}
+.remove{background:#444;color:white}
+.total{
+ background:#202020;
+ padding:18px;
+ border-radius:10px;
+ font-size:21px;
+ margin-top:20px;
+}
+.checkout{
+ width:100%;
+ background:#ff003c;
+ color:white;
+ font-size:18px;
+ margin-top:18px;
+ padding:15px;
+}
+.empty{text-align:center;color:#bbb;padding:40px 10px}
+.back{
+ display:inline-block;
+ color:white;
+ margin-top:20px;
+ text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AXILENT <span>PRO</span></h1>
+<p>YOUR SHOPPING CART</p>
+</header>
+
+<div class="container">
+<h2>Shopping Cart</h2>
+
+<div id="cartItems"></div>
+
+<div id="cartSummary" style="display:none">
+<div class="total">
+Total Amount: ₹<span id="totalAmount">0</span>
+</div>
+
+<button class="checkout" onclick="checkout()">
+CONTINUE TO CHECKOUT
+</button>
+</div>
+
+<a class="back" href="products.html">← Continue Shopping</a>
+</div>
+
+<script>
+function getCart(){
+ return JSON.parse(localStorage.getItem('axilentCart')) || [];
+}
+
+function saveCart(cart){
+ localStorage.setItem('axilentCart',JSON.stringify(cart));
+}
+
+function showCart(){
+ const cart=getCart();
+ const box=document.getElementById('cartItems');
+ const summary=document.getElementById('cartSummary');
+
+ box.innerHTML='';
+ let total=0;
+
+ if(cart.length===0){
+  box.innerHTML='<div class="empty">Your cart is empty.<br><br>Explore our products and add items to your cart.</div>';
+  summary.style.display='none';
+  return;
+ }
+
+ cart.forEach((item,index)=>{
+  const price=Number(item.price)||0;
+  const qty=Number(item.quantity)||1;
+  total+=price*qty;
+
+  box.innerHTML+=`
+  <div class="cart-item">
+   <h3>${item.name}</h3>
+   <p>Price: ₹${price}</p>
+   <div class="controls">
+    <button class="qty" onclick="changeQty(${index},-1)">−</button>
+    <strong>${qty}</strong>
+    <button class="qty" onclick="changeQty(${index},1)">+</button>
+    <button class="remove" onclick="removeItem(${index})">Remove</button>
+   </div>
+   <p>Subtotal: ₹${price*qty}</p>
+  </div>`;
+ });
+
+ document.getElementById('totalAmount').innerText=total;
+ summary.style.display='block';
+}
+
+function changeQty(index,change){
+ let cart=getCart();
+ cart[index].quantity=(Number(cart[index].quantity)||1)+change;
+
+ if(cart[index].quantity<1) cart[index].quantity=1;
+
+ saveCart(cart);
+ showCart();
+}
+
+function removeItem(index){
+ let cart=getCart();
+ cart.splice(index,1);
+ saveCart(cart);
+ showCart();
+}
+
+function checkout(){
+ alert('Checkout page and online payment will be connected in the next step.');
+}
+
+showCart();
+</script>
+
+</body>
+</html>
