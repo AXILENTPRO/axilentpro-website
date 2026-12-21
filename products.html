@@ -472,7 +472,25 @@ else if (selectedCategory === 'RCA') {
         message.innerText = 'No matching products found.';
     }
 }
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem('axilentCart')) || [];
 
+    let item = cart.find(product => product.name === name);
+
+    if (item) {
+        item.quantity += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem('axilentCart', JSON.stringify(cart));
+
+    alert(name + ' added to cart!');
+}
 document.getElementById('productSearch')
     .addEventListener('input', applyProductFilters);
 
