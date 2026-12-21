@@ -473,6 +473,17 @@ else if (selectedCategory === 'RCA') {
         message.innerText = 'No matching products found.';
     }
 }
+   
+function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem('axilentCart')) || [];
+    let count = cart.reduce((total, item) => total + item.quantity, 0);
+
+    let cartLink = document.querySelector('.cart-link');
+    if (cartLink) {
+        cartLink.innerHTML = '🛒 CART (' + count + ')';
+    }
+}
+   
 function addToCart(name, price) {
     let cart = JSON.parse(localStorage.getItem('axilentCart')) || [];
 
@@ -489,9 +500,12 @@ function addToCart(name, price) {
     }
 
     localStorage.setItem('axilentCart', JSON.stringify(cart));
+   updateCartCount();
 
     alert(name + ' added to cart!');
 }
+updateCartCount();
+
 document.getElementById('productSearch')
     .addEventListener('input', applyProductFilters);
 
