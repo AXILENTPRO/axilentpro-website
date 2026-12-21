@@ -85,29 +85,53 @@ cart.length ? cart.map(x=>x.name+' × '+x.quantity).join(', ') :
 cart.forEach(x=>total+=(Number(x.price)||0)*(Number(x.quantity)||1));
 document.getElementById('total').innerText=total;
 
+
 document.getElementById('checkoutForm').addEventListener('submit',function(e){
- e.preventDefault();
+  e.preventDefault();
 
- if(cart.length===0){
-  alert('Your cart is empty. Please add a product first.');
-  return;
- }
+  if(cart.length===0){
+    alert('Your cart is empty. Please add a product first.');
+    return;
+  }
 
- const order={
-  name:document.getElementById('customerName').value.trim(),
-  mobile:document.getElementById('mobile').value.trim(),
-  email:document.getElementById('email').value.trim(),
-  address:document.getElementById('address').value.trim(),
-  city:document.getElementById('city').value.trim(),
-  state:document.getElementById('state').value.trim(),
-  pincode:document.getElementById('pincode').value.trim(),
-  items:cart,
-  total:total
- };
+  const order={
+    name:document.getElementById('customerName').value.trim(),
+    mobile:document.getElementById('mobile').value.trim(),
+    email:document.getElementById('email').value.trim(),
+    address:document.getElementById('address').value.trim(),
+    city:document.getElementById('city').value.trim(),
+    state:document.getElementById('state').value.trim(),
+    pincode:document.getElementById('pincode').value.trim(),
+    items:cart,
+    total:total
+  };
 
- localStorage.setItem('axilentPendingOrder',JSON.stringify(order));
- alert('Delivery details saved. Payment and order confirmation will be connected next.');
+  let message = 'NEW RETAIL ORDER - AXILENT PRO\n\n';
+  message += 'Customer Name: ' + order.name + '\n';
+  message += 'Mobile: ' + order.mobile + '\n';
+  message += 'Email: ' + order.email + '\n';
+  message += 'Address: ' + order.address + '\n';
+  message += 'City: ' + order.city + '\n';
+  message += 'State: ' + order.state + '\n';
+  message += 'PIN Code: ' + order.pincode + '\n\n';
+
+  message += 'ORDER DETAILS:\n';
+
+  order.items.forEach(function(item,index){
+    message += (index+1) + '. ' + item.name +
+      '\nQuantity: ' + item.quantity +
+      '\nPrice: Rs. ' + item.price +
+      '\nSubtotal: Rs. ' + (Number(item.price)*Number(item.quantity)) + '\n\n';
+  });
+
+  message += 'TOTAL AMOUNT: Rs. ' + order.total;
+  message += '\n\nPlease confirm my order.';
+
+  const whatsappURL = 'https://wa.me/917834867515?text=' + encodeURIComponent(message);
+
+  window.location.href = whatsappURL;
 });
+
 </script>
 
 </body>
