@@ -570,3 +570,9 @@ footer a:hover{
         grid-template-columns: 1fr;
     }
 }
+@media (max-width: 700px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
